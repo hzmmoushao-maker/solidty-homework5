@@ -1,0 +1,26 @@
+# --- Secrets ---
+.env
+
+# --- Go ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# --- IDE ---
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+
+# --- Build artifacts ---
+/out
+/bin
+/tmp
+
+# Keep generated-but-committed binding and extracted artifacts
+!artifacts/*
