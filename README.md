@@ -177,12 +177,17 @@ go run ./cmd/interact-counter dec    # decrement()
 
 支持的 RPC 覆盖：程序优先读环境变量 `RPC_URL`，未设置时才用 Infura 的 Sepolia 端点；无论哪种来源，都会校验 chain ID == 11155111。
 
-<!-- 链上验证待填：实际运行各 cmd 后记录 tx hash / 合约地址
-- query-block:
-- send-tx:
-- deploy-counter:
-- interact-counter:
--->
+### 链上实测记录（Sepolia，2026-08-17）
+
+**query-block（已完成 ✅）**
+
+- 最新区块 #11507000（133 笔交易）、指定区块 #11500000（129 笔交易）
+- 交叉验证：程序输出的区块哈希 / 交易根 / 时间戳与 `cast block` 独立查询完全一致
+  - #11500000 hash `0xb04aa39a0c5487e893c30b2579b0c288f4ba5d73086eb0cb3d69a4e775e408a0`
+  - 时间戳 1786869108 = 2026-08-16 08:31:48 UTC
+- RPC：公共端点 `ethereum-sepolia-rpc.publicnode.com`（chain ID 校验通过 11155111）
+
+**send-tx / deploy-counter / interact-counter（待测试币到账后执行）**
 
 ## 4. 安全说明
 
