@@ -1,11 +1,20 @@
 # 作业 5 常用命令。make <target> 即可。
 ABIGEN ?= $(HOME)/go/bin/abigen
 
-.PHONY: build test artifacts bindings all clean
+.PHONY: build test artifacts bindings e2e all clean
 
 ## 编译合约并运行 Foundry 测试
 test:
 	forge test
+
+## Go 单元测试
+gotest:
+	go test ./...
+
+## 端到端测试：本地 anvil 链（chain ID 11155111）跑通全部 4 个程序。
+## 不需要 Infura Key / 测试币，可重复运行。
+e2e:
+	./scripts/e2e.sh
 
 ## 从 forge 输出提取 ABI 与字节码到 artifacts/
 artifacts:

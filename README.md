@@ -159,10 +159,23 @@ go run ./cmd/interact-counter dec    # decrement()
 |---|---|---|
 | 合约编译 | `forge build` | ✅ solc 0.8.30，0 error 0 warning |
 | 合约测试 | `forge test` | ✅ 10/10 通过（含 2 fuzz × 256 runs） |
+| Go 单元测试 | `go test ./...` | ✅ |
 | Go 编译 | `go build ./...` | ✅ |
 | Go vet | `go vet ./...` | ✅ |
 | 格式化 | `gofmt -l .` | ✅ 无待格式化文件 |
 | 绑定再生成 | `make bindings` | ✅ 与 `contracts/counter.go` 一致 |
+| **端到端 E2E** | `make e2e`（即 `./scripts/e2e.sh`） | ✅ 18/18 通过 |
+
+### 端到端测试说明（`scripts/e2e.sh`）
+
+用 `anvil --chain-id 11155111` 起一条**本地链**做自动化测试——chain ID 与 Sepolia 相同（程序里的 fail-closed 校验照常生效），但交易只在本地生效：
+
+- 不需要 Infura API Key，不需要测试币，可无限次重复跑；
+- 完整跑通 4 个程序的全流程：查区块 → 转账 → 部署合约 → increment/decrement/只读；
+- 每一步用 `cast` 做**独立交叉验证**（不信程序自己的输出）：交易 status、余额增量、合约代码存在、`count()` 状态值；
+- 额外覆盖异常路径：连到错误 chain ID 的链时程序必须拒绝执行。
+
+支持的 RPC 覆盖：程序优先读环境变量 `RPC_URL`，未设置时才用 Infura 的 Sepolia 端点；无论哪种来源，都会校验 chain ID == 11155111。
 
 <!-- 链上验证待填：实际运行各 cmd 后记录 tx hash / 合约地址
 - query-block:

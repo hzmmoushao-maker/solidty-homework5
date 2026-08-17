@@ -34,8 +34,13 @@ func LoadEnv() {
 	_ = godotenv.Load() // 文件缺失不是错误；关键变量在下面各自 Must* 中校验
 }
 
-// RPCURL 返回 Sepolia 的 Infura HTTPS 端点；缺失关键变量时给出可操作的报错。
+// RPCURL 返回 RPC 端点。优先读环境变量 RPC_URL（本地 anvil / 自定义端点 /
+// 自动化测试用），否则回落到 Infura 的 Sepolia 端点。
+// 无论哪种来源，Connect 都会强制校验 chain ID == Sepolia(11155111)，不会发错链。
 func RPCURL() string {
+	if u := strings.TrimSpace(os.Getenv("RPC_URL")); u != "" {
+		return u
+	}
 	key := os.Getenv("INFURA_API_KEY")
 	if key == "" || strings.Contains(key, "your_infura") {
 		fmt.Fprintln(os.Stderr, "错误：未配置 INFURA_API_KEY。")
