@@ -17,6 +17,9 @@
 *.swo
 .DS_Store
 
+# --- Local memory / conversation artifacts ---
+.workbuddy/
+
 # --- Build artifacts ---
 /out
 /bin
